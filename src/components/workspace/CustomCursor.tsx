@@ -1,55 +1,74 @@
 import { useEffect, useRef } from 'react';
 import { animate } from 'animejs';
 
-// Site-wide interactive cursor: a small dot that tracks the pointer 1:1
-// and a trailing ring that eases toward it (the classic anime.js
-// mouse-follow idiom: re-calling animate() on every pointermove lets
-// each new tween smoothly retarget from wherever the ring currently is).
-// The ring grows and inverts over anything interactive.
-const HOVER_SELECTOR = 'a, button, [role="button"], input, textarea, select, [data-cursor-hover]';
+// Site-wide interactive cursor: a small orange pointer arrow that tracks the
+// pointer 1:1, plus an orange circle that takes over on links and buttons with a short label
+// ("OPEN" for links, "CLICK" for buttons). The outer element is moved with
+// transforms; the inner blob is centered on it and resized separately.
+const LINK_SELECTOR = 'a';
+const BUTTON_SELECTOR = 'button, [role="button"], [data-cursor-hover]';
+const FIELD_SELECTOR = 'input, textarea, select';
+
+const DOT = 0;
+const BIG = 64;
 
 const CustomCursor = () => {
-  const dotRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const blobRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dot = dotRef.current;
+    const arrow = arrowRef.current;
     const ring = ringRef.current;
-    if (!canHover || reduceMotion || !dot || !ring) return;
+    const blob = blobRef.current;
+    const label = labelRef.current;
+    if (!canHover || reduceMotion || !arrow || !ring || !blob || !label) return;
 
     document.documentElement.classList.add('custom-cursor-active');
 
-    let hovering = false;
+    let current = '';
+    arrow.style.opacity = '0'; // stays hidden until the first pointer move
 
     const handleMove = (e: PointerEvent) => {
-      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      arrow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      if (!current) arrow.style.opacity = '1';
       animate(ring, {
         translateX: e.clientX,
         translateY: e.clientY,
-        duration: 500,
+        duration: 260,
         ease: 'out(3)',
       });
     };
 
     const handleOver = (e: PointerEvent) => {
-      const isHoverable = (e.target as Element | null)?.closest?.(HOVER_SELECTOR);
-      if (isHoverable && !hovering) {
-        hovering = true;
-        animate(ring, { scale: 2.4, duration: 350, ease: 'outQuad' });
-      } else if (!isHoverable && hovering) {
-        hovering = false;
-        animate(ring, { scale: 1, duration: 350, ease: 'outQuad' });
+      const target = e.target as Element | null;
+      let next = '';
+      if (target?.closest?.(FIELD_SELECTOR)) next = 'TYPE';
+      else if (target?.closest?.(BUTTON_SELECTOR)) next = 'CLICK';
+      else if (target?.closest?.(LINK_SELECTOR)) next = 'OPEN';
+
+      if (next === current) return;
+      current = next;
+      label.textContent = next;
+      arrow.style.opacity = next ? '0' : '1';
+      if (next) {
+        animate(blob, { width: BIG, height: BIG, duration: 300, ease: 'outQuad' });
+        animate(label, { opacity: 1, duration: 200, ease: 'outQuad' });
+      } else {
+        animate(blob, { width: DOT, height: DOT, duration: 300, ease: 'outQuad' });
+        animate(label, { opacity: 0, duration: 120, ease: 'outQuad' });
       }
     };
 
     const handleLeaveWindow = () => {
-      dot.style.opacity = '0';
+      arrow.style.opacity = '0';
       ring.style.opacity = '0';
     };
     const handleEnterWindow = () => {
-      dot.style.opacity = '1';
+      arrow.style.opacity = current ? '0' : '1';
       ring.style.opacity = '1';
     };
 
@@ -69,16 +88,29 @@ const CustomCursor = () => {
 
   return (
     <>
+    <div
+      ref={arrowRef}
+      aria-hidden="true"
+      className="cursor-dot fixed top-0 left-0 pointer-events-none z-[999] text-primary"
+      style={{ transition: 'opacity 0.15s ease' }}
+    >
+      <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" stroke="hsl(var(--background))" strokeWidth="1.5" strokeLinejoin="round">
+        <path d="M2 2 L2 17 L6 13.2 L9 19.6 L11.6 18.4 L8.7 12.2 L14 12.2 Z" />
+      </svg>
+    </div>
+    <div
+      ref={ringRef}
+      aria-hidden="true"
+      className="cursor-ring fixed top-0 left-0 pointer-events-none z-[999]"
+    >
       <div
-        ref={dotRef}
-        aria-hidden="true"
-        className="cursor-dot fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-primary pointer-events-none z-[999] -translate-x-1/2 -translate-y-1/2"
-      />
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        className="cursor-ring fixed top-0 left-0 w-8 h-8 rounded-full border border-foreground pointer-events-none z-[998] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
-      />
+        ref={blobRef}
+        className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary text-primary-foreground flex items-center justify-center overflow-hidden"
+        style={{ width: DOT, height: DOT }}
+      >
+        <span ref={labelRef} className="font-mono text-[10px] font-semibold tracking-widest opacity-0 whitespace-nowrap" />
+      </div>
+    </div>
     </>
   );
 };

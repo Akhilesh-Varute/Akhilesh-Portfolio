@@ -108,8 +108,17 @@ const Hero = () => {
             </span>
           </motion.div>
 
+          <motion.p
+            variants={item}
+            initial="hidden"
+            animate="show"
+            className="font-display font-bold text-3xl md:text-5xl leading-none mb-4"
+          >
+            Akhilesh Varute
+          </motion.p>
+
           <motion.p variants={item} initial="hidden" animate="show" className="eyebrow mb-5">
-            Akhilesh Varute · Pune, India
+            AI/LLM &amp; Backend Engineer · Pune, India
           </motion.p>
         </div>
 
@@ -125,15 +134,15 @@ const Hero = () => {
             animate="show"
             className="font-display font-bold text-4xl md:text-6xl leading-[1.08]"
           >
-            <Words text="I build LLM-powered products," />{' '}
+            <Words text="I build and launch LLM-powered products," />{' '}
             <Words text="and the guardrails that keep them reliable." className="text-muted-foreground" />
           </motion.h1>
 
           <motion.div variants={item}>
             <p className="font-mono text-sm text-muted-foreground leading-relaxed">
-              AI/LLM and backend engineer. Built a GenAI platform from zero to public launch, and an
-              open-source library that validates LLM tool calls before they touch real systems.
-              AWS Certified Developer.
+              AI/LLM and backend engineer. Built and launched a GenAI platform on AWS (70+ users, 1
+              paying customer), plus an open-source library that validates LLM tool calls before
+              they touch real systems. AWS Certified Developer.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mt-6">

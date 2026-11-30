@@ -2,10 +2,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/motion/Reveal';
 
 const stats = [
-  { value: '2+', label: 'Years shipping production cloud systems', heightPct: 35, filled: true },
-  { value: '~13', label: 'Production deploys per week through CI/CD', heightPct: 60, filled: true },
-  { value: '3.6 min', label: 'Median deploy time (160+ merged PRs)', heightPct: 28, filled: true },
-  { value: '2', label: 'Package registries: Agentic-Gate on npm and PyPI', heightPct: 45, filled: false },
+  { value: '70+', label: 'Registered users on AI Cloud Insights, plus 1 paying customer and 1 client pilot', heightPct: 45, filled: true },
+  { value: '266', label: 'Optimization opportunities found across 4 customer AWS accounts (about $4.2K per month in potential savings)', heightPct: 60, filled: true },
+  { value: '~13', label: 'Production deploys per week through CI/CD', heightPct: 50, filled: true },
+  { value: '3.6 min', label: 'Median deploy time (160+ merged PRs)', heightPct: 28, filled: false },
 ];
 
 const StatBars = () => {
@@ -17,12 +17,12 @@ const StatBars = () => {
         <p className="eyebrow mb-4">By the numbers</p>
         <Reveal>
           <h2 className="font-display font-bold text-4xl md:text-6xl mb-2">
-            Two years, <span className="text-muted-foreground">by the numbers.</span>
+            Results, <span className="text-muted-foreground">by the numbers.</span>
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="font-mono text-sm text-muted-foreground max-w-lg mt-4 mb-16">
-            Deploy cadence and published packages, counted instead of described.
+            Product traction and delivery cadence, counted instead of described.
           </p>
         </Reveal>
 

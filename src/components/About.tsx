@@ -15,7 +15,15 @@ const About = () => (
       </h2>
 
       <div className="grid md:grid-cols-[1.4fr_1fr] gap-10">
-        <Reveal>
+        <Reveal className="flex flex-col sm:flex-row gap-8 items-start">
+          <img
+            src="/akhilesh-2.jpg"
+            alt="Portrait of Akhilesh Varute"
+            width={640}
+            height={640}
+            loading="lazy"
+            className="w-40 h-40 md:w-48 md:h-48 object-cover border border-border shrink-0"
+          />
           <p className="font-mono text-base md:text-lg leading-relaxed text-foreground/90">
             I build backends around LLMs, and most of my time goes into the parts that have
             to keep working when nobody is watching. What happens when a model calls a tool

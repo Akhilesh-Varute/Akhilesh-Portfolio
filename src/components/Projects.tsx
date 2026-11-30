@@ -38,6 +38,7 @@ const projects: Project[] = [
     solution:
       'Architected and deployed a multi-tenant GenAI platform that unifies billing and resource monitoring across AWS, Azure and GCP into a single dashboard, with AWS Bedrock powering natural-language queries.',
     impact: [
+      'Launched publicly with 70+ registered users, 1 paying customer and 1 client pilot. Scans of 4 customer production AWS accounts surfaced 266 optimization opportunities worth about $4.2K per month in potential savings.',
       'Built the platform end to end as the sole engineer, then onboarded and led 3 developers ahead of its public launch.',
       'Engineered GenAI bots (SecurityBot, CostBot, Activity Assistant) that use LLM function calling to answer natural-language queries over cloud billing and health APIs.',
       'Ships to production about 13 times a week with a 3.6-minute median deploy time through CI/CD.',

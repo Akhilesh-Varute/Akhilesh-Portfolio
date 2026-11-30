@@ -1,5 +1,5 @@
-import { Award } from 'lucide-react';
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+import { Award, ArrowUpRight } from 'lucide-react';
+import { Stagger, StaggerItem } from '@/components/motion/Reveal';
 
 const education = [
   {
@@ -19,6 +19,12 @@ const certifications = [
     title: 'AWS Certified Developer – Associate',
     issuer: 'Amazon Web Services',
     year: '2025',
+  },
+  {
+    title: 'AI Capabilities and Limitations',
+    issuer: 'Anthropic',
+    year: 'May 2026',
+    href: 'https://verify.skilljar.com/c/gkxdx9769nu5',
   },
 ];
 
@@ -44,19 +50,34 @@ const EducationCertifications = () => (
 
         <div className="panel">
           <div className="panel-topbar">Certifications</div>
-          <Reveal className="p-6">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 border border-border flex items-center justify-center shrink-0">
-                <Award className="w-4 h-4 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-display font-semibold">{certifications[0].title}</h3>
-                <p className="font-mono text-xs text-muted-foreground mt-1">
-                  {certifications[0].issuer} · {certifications[0].year}
-                </p>
-              </div>
-            </div>
-          </Reveal>
+          <Stagger className="p-6 space-y-6">
+            {certifications.map((cert) => (
+              <StaggerItem key={cert.title}>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 border border-border flex items-center justify-center shrink-0">
+                    <Award className="w-4 h-4 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-semibold">{cert.title}</h3>
+                    <p className="font-mono text-xs text-muted-foreground mt-1">
+                      {cert.issuer} · {cert.year}
+                    </p>
+                    {cert.href && (
+                      <a
+                        href={cert.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-xs mt-2 link-hover hover:text-primary"
+                      >
+                        Verify
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </div>
     </div>
