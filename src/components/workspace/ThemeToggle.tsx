@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { MagneticButton } from '@/components/motion/Magnetic';
 
 const STORAGE_KEY = 'workspace-theme';
 
 const ThemeToggle = () => {
   const [dark, setDark] = useState(() => {
-    if (typeof window === 'undefined') return false;
+    if (typeof window === 'undefined') return true;
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) return stored === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return stored ? stored === 'dark' : true;
   });
 
   useEffect(() => {
@@ -18,13 +16,14 @@ const ThemeToggle = () => {
   }, [dark]);
 
   return (
-    <MagneticButton
+    <button
+      type="button"
       onClick={() => setDark((d) => !d)}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="p-2 border border-border hover:border-foreground hover:bg-foreground hover:text-background transition-colors duration-200 cursor-pointer"
+      className="icon-btn"
     >
-      {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-    </MagneticButton>
+      {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+    </button>
   );
 };
 

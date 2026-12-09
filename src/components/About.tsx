@@ -1,51 +1,80 @@
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
+const tools = [
+  { id: 'aws', name: 'AWS' },
+  { id: 'aws-lambda', name: 'Lambda' },
+  { id: 'python', name: 'Python' },
+  { id: 'typescript', name: 'TypeScript' },
+  { id: 'nodejs', name: 'Node.js' },
+  { id: 'fastapi', name: 'FastAPI' },
+  { id: 'docker', name: 'Docker' },
+  { id: 'github-actions', name: 'GitHub Actions' },
+];
 
-const meta = [
-  { label: 'Based in', value: 'Pune, Maharashtra, India' },
-  { label: 'Currently', value: 'Software Developer, Expert Cloud Consulting (ASCP GPUonCLOUD Pvt Ltd)' },
-  { label: 'Certified', value: 'AWS Certified Developer – Associate' },
+// AI Practitioner: exam passed, credential not issued yet; add its Credly link as href once it arrives
+const credentials = [
+  { name: 'AWS Certified AI Practitioner', by: 'Amazon Web Services, exam passed', when: 'Dec 2026' },
+  { name: 'AI Capabilities and Limitations', by: 'Anthropic', when: 'May 2026', href: 'https://verify.skilljar.com/c/gkxdx9769nu5' },
+  { name: 'AWS Certified Developer, Associate', by: 'Amazon Web Services', when: '2025' },
+  { name: 'PG Diploma in Advanced Computing', by: 'Sunbeam Infotech, C-DAC', when: 'Feb 2024' },
+  { name: 'B.Tech in Textile Engineering', by: "DKTE's Textile and Engineering Institute", when: '2022' },
 ];
 
 const About = () => (
-  <section id="about" className="py-20 rule">
-    <div className="wrap">
-      <p className="eyebrow mb-4">Profile</p>
-      <h2 className="font-display font-bold text-4xl md:text-6xl mb-10">
-        What I care about, <span className="text-muted-foreground">in short.</span>
-      </h2>
+  <section className="pf-section" id="about" aria-labelledby="about-h">
+    <div className="wrap about">
+      <figure className="about__photo">
+        <img src="/akhilesh-2.jpg" alt="Akhilesh Varute smiling, in glasses and a white T-shirt, by the sea at sunset" width={640} height={640} loading="lazy" />
+      </figure>
+      <div className="about__body">
+        <p className="mono-label">About</p>
+        <h2 id="about-h" className="about__statement">
+          I build backends around LLMs. Most of my time goes into the parts that keep working when nobody watches.
+        </h2>
 
-      <div className="grid md:grid-cols-[1.4fr_1fr] gap-10">
-        <Reveal className="flex flex-col sm:flex-row gap-8 items-start">
-          <img
-            src="/akhilesh-2.jpg"
-            alt="Portrait of Akhilesh Varute"
-            width={640}
-            height={640}
-            loading="lazy"
-            className="w-40 h-40 md:w-48 md:h-48 object-cover border border-border shrink-0"
-          />
-          <p className="font-mono text-base md:text-lg leading-relaxed text-foreground/90">
-            I build backends around LLMs, and most of my time goes into the parts that have
-            to keep working when nobody is watching. What happens when a model calls a tool
-            with bad arguments? Who finds out when something breaks? Does it still hold up
-            once other people start changing it? I built AI Cloud Insights from scratch and
-            then led a few developers through its launch. I wrote agentic-gate because I
-            kept seeing LLM tool calls reach real systems with no checks in between.
-          </p>
-        </Reveal>
-
-        <Stagger className="space-y-5">
-          {meta.map((row) => (
-            <StaggerItem key={row.label}>
-              <div className="border border-border p-4">
-                <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted-foreground mb-1">
-                  {row.label}
-                </p>
-                <p className="font-mono text-sm">{row.value}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <dl className="about__list">
+          <div>
+            <dt className="mono-label">Now</dt>
+            <dd>
+              <p className="about__item">Software developer at Expert Cloud Consulting</p>
+              <p className="about__sub">ASCP GPUonCLOUD Pvt Ltd, Pune, since June 2024. I built AI Cloud Insights there as its only engineer, then onboarded and led three more developers.</p>
+            </dd>
+          </div>
+          <div>
+            <dt className="mono-label">Tools</dt>
+            <dd>
+              <ul className="about__tools" aria-label="The 8 tools I use most">
+                {tools.map((t) => (
+                  <li key={t.id}>
+                    <span className="ic-tile ic-tile--40"><img className="ic" data-icon={t.id} src={`/assets/icons/${t.id}.svg`} alt="" /></span>
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+              <p className="about__sub">Also EventBridge, API Gateway, ECS Fargate, CloudFormation, DynamoDB, Zod, Pydantic, LangChain, Claude Code, MongoDB, MySQL, Redis, Next.js and Git.</p>
+            </dd>
+          </div>
+          <div>
+            <dt className="mono-label">Learning</dt>
+            <dd>
+              <ul className="about__creds">
+                {credentials.map((c) => (
+                  <li key={c.name}>
+                    <span className="about__item">{c.name}</span>
+                    <span className="mono-label">{c.when}</span>
+                    <span className="about__sub">
+                      {c.by}
+                      {c.href && (
+                        <>
+                          {', '}
+                          <a className="link" href={c.href} target="_blank" rel="noopener noreferrer">verify</a>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>

@@ -151,13 +151,6 @@ const labels = [{ text: 'AGENT', p: project(PLATE.x1, PLATE.y1, 0), dx: 8, dy: 4
 const LOOP_PIVOT = project(2.3, 5.1, 0.05);
 const LOOP_RADIUS = 16;
 
-// The headline column runs nearly the full section height, so there's no
-// safe horizontal band to bleed under: only the right column's empty
-// space below its CTA row. The scene's own sizing/position (below) keeps
-// it inside that zone; this mask just softens its top edge into the
-// section rather than a hard box line.
-const MASK = 'linear-gradient(to bottom, transparent 0%, transparent 58%, black 68%, black 100%)';
-
 const HeroBuildScene = () => {
   const svgRef = useRef<SVGSVGElement>(null);
   const groupRef = useRef<SVGGElement>(null);
@@ -262,16 +255,8 @@ const HeroBuildScene = () => {
   }, []);
 
   return (
-    <div
-      className="hidden md:block absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
-      aria-hidden="true"
-      style={{ maskImage: MASK, WebkitMaskImage: MASK }}
-    >
-      <svg
-        ref={svgRef}
-        viewBox="-192 -60 420 280"
-        className="absolute right-0 bottom-0 w-[26%] min-w-[380px] max-w-[520px] h-auto"
-      >
+    <div className="pointer-events-none select-none" aria-hidden="true">
+      <svg ref={svgRef} viewBox="-192 -60 420 280" className="h-auto w-full">
         <g ref={groupRef}>
           <g className="build-plate">
             <polygon

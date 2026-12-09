@@ -5,6 +5,7 @@ export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
+  corePlugins: { preflight: false },
   theme: {
     container: {
       center: true,
@@ -15,54 +16,23 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-body)'],
+        mono: ['var(--font-outlier)'],
+        serif: ['var(--font-display)'],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
+        border: "var(--color-rule)",
+        input: "var(--color-rule-2)",
+        ring: "var(--color-focus)",
+        background: "var(--color-paper)",
+        foreground: "var(--color-ink)",
+        primary: { DEFAULT: "var(--color-accent)", foreground: "var(--color-accent-ink)" },
+        secondary: { DEFAULT: "var(--color-paper-2)", foreground: "var(--color-ink)" },
+        destructive: { DEFAULT: "var(--color-error)", foreground: "var(--color-paper)" },
+        muted: { DEFAULT: "var(--color-paper-2)", foreground: "var(--color-muted)" },
+        accent: { DEFAULT: "var(--color-paper-3)", foreground: "var(--color-ink)" },
+        popover: { DEFAULT: "var(--color-paper-2)", foreground: "var(--color-ink)" },
+        card: { DEFAULT: "var(--color-paper-2)", foreground: "var(--color-ink)" },
       },
       borderRadius: {
         lg: "var(--radius)",
