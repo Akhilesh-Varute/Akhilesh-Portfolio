@@ -15,7 +15,6 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom"],
-          motion: ["framer-motion", "lenis", "animejs"],
         },
       },
     },

@@ -9,9 +9,8 @@ const tools = [
   { id: 'github-actions', name: 'GitHub Actions' },
 ];
 
-// AI Practitioner: exam passed, credential not issued yet; add its Credly link as href once it arrives
 const credentials = [
-  { name: 'AWS Certified AI Practitioner', by: 'Amazon Web Services, exam passed', when: 'Dec 2026' },
+  { name: 'AWS Certified AI Practitioner', by: 'Amazon Web Services', when: 'Dec 2026' },
   { name: 'AI Capabilities and Limitations', by: 'Anthropic', when: 'May 2026', href: 'https://verify.skilljar.com/c/gkxdx9769nu5' },
   { name: 'AWS Certified Developer, Associate', by: 'Amazon Web Services', when: '2025' },
   { name: 'PG Diploma in Advanced Computing', by: 'Sunbeam Infotech, C-DAC', when: 'Feb 2024' },
