@@ -127,9 +127,11 @@ export const projects: Project[] = [
       { label: 'nock.akhileshvarute.me', href: 'https://nock.akhileshvarute.me/' },
       { label: 'GitHub', href: 'https://github.com/Akhilesh-Varute/Nock' },
     ],
+    // usage figures from GitHub, December 2026: release-asset download counts and the repo's stars and forks
     facts: [
+      { value: '4,000+', label: 'installer downloads from GitHub releases' },
+      { value: '120+', label: 'stars on GitHub, and 18 forks' },
       { value: '1 MB', label: 'the whole app' },
-      { value: '~0%', label: 'CPU at idle' },
       { value: '32 MB', label: 'of memory at idle' },
     ],
     chapters: [
@@ -142,6 +144,12 @@ export const projects: Project[] = [
       {
         label: 'Why it is small',
         body: ['It idles near 0% CPU and 32 MB of memory, and the whole app is about 1 MB.'],
+      },
+      {
+        label: 'Who uses it',
+        body: [
+          'Its installers have been downloaded more than 4,000 times. Thirteen people outside the project have opened issues and pull requests: an internet radio tab, more languages, a clipboard privacy setting and a security review.',
+        ],
       },
     ],
     media: [
