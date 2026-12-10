@@ -5,7 +5,7 @@ export interface Fact { value: string; label: string }
 export interface Link { label: string; href: string }
 export interface Chapter { label: string; body: string[] }
 export interface Media {
-  kind: 'image' | 'video' | 'terminal' | 'diagram';
+  kind: 'image' | 'video' | 'terminal';
   src?: string;
   poster?: string;
   alt: string;
@@ -163,8 +163,8 @@ export const projects: Project[] = [
     line: 'Turns off idle non-production EC2 in client AWS accounts on a schedule, and logs every change.',
     role: 'Author',
     stack: ['Python', 'Lambda', 'EventBridge', 'STS', 'DynamoDB', 'Next.js'],
-    preview: '/work/eco/diagram.jpg',
-    previewAlt: 'EcoScheduler’s flow: a timer triggers a Lambda that stops or starts EC2, runs dry and writes an audit log',
+    preview: '/videos/ecoscheduler-poster.jpg',
+    previewAlt: 'EcoScheduler’s schedule form: Monday to Friday, 08:00 to 19:00, with dry run on',
     links: [{ label: 'GitHub', href: 'https://github.com/Akhilesh-Varute/ecoscheduler' }],
     facts: [
       { value: '0', label: 'stored keys: STS AssumeRole per account' },
@@ -185,7 +185,9 @@ export const projects: Project[] = [
         ],
       },
     ],
-    media: [{ kind: 'diagram', alt: 'An EventBridge schedule triggers a Lambda that assumes a role in each client AWS account, then stops or starts EC2, runs dry, and writes the audit log.' }],
+    media: [
+      { kind: 'video', src: '/videos/ecoscheduler-explainer.mp4', poster: '/videos/ecoscheduler-poster.jpg', alt: 'EcoScheduler explained in 36 seconds: idle dev servers, the schedule form, the hours saved each week, and how a scheduled run stops EC2 across accounts with STS AssumeRole', ratio: '56.25%' },
+    ],
   },
 ];
 

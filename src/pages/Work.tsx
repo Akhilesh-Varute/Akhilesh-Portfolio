@@ -7,19 +7,6 @@ import GateTerminal from '@/components/GateTerminal';
 import NotFound from '@/pages/NotFound';
 import { bySlug, projects, type Media } from '@/data/projects';
 
-const ecoschedulerDiagram = JSON.stringify({
-  layout: 'lanes',
-  alt: 'An EventBridge schedule triggers a Lambda that assumes a role in each client AWS account, then stops or starts EC2, runs dry, and writes the audit log.',
-  curve: 'curve',
-  input: { label: 'On a timer', icon: 'aws-eventbridge' },
-  core: { label: 'Lambda and STS', icon: 'aws-lambda' },
-  lanes: [
-    { label: 'Stop or start EC2', icon: 'aws-ec2' },
-    { label: 'Dry run', icon: 'ui:eye' },
-    { label: 'Audit log', icon: 'aws-dynamodb' },
-  ],
-});
-
 const MediaBlock = ({ m }: { m: Media }) => {
   if (m.kind === 'image') {
     return (
@@ -35,19 +22,10 @@ const MediaBlock = ({ m }: { m: Media }) => {
       </figure>
     );
   }
-  if (m.kind === 'terminal') {
-    return (
-      <div className="case__media panel case__stage" role="img" aria-label={m.alt}>
-        <div className="stage">
-          <div className="at-rise fit" style={{ ['--fit-max' as string]: '560px' }}><GateTerminal /></div>
-        </div>
-      </div>
-    );
-  }
   return (
-    <div className="case__media panel case__stage">
-      <div className="dg" data-diagram>
-        <script type="application/json" dangerouslySetInnerHTML={{ __html: ecoschedulerDiagram }} />
+    <div className="case__media panel case__stage" role="img" aria-label={m.alt}>
+      <div className="stage">
+        <div className="at-rise fit" style={{ ['--fit-max' as string]: '560px' }}><GateTerminal /></div>
       </div>
     </div>
   );
