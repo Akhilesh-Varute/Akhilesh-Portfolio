@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPixelBudget } from '@/components/pixelBudget';
 
 /**
  * The gate: streams of light (tool calls) run left to right across the hero and pass a thin gate.
@@ -217,14 +218,15 @@ const GateField = ({ label }: { label: string }) => {
     let last = 0;
     let visible = true;
     const mouse = { x: 0, y: 0, s: 0, ts: 0 };
+    const budget = createPixelBudget();
 
     const resize = () => {
       const r = host.getBoundingClientRect();
       w = Math.max(1, r.width);
       h = Math.max(1, r.height);
-      const scale = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.5e6 / (w * h)));
-      canvas.width = Math.round(w * scale);
-      canvas.height = Math.round(h * scale);
+      const size = budget.size(w, h);
+      canvas.width = size.width;
+      canvas.height = size.height;
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -262,8 +264,10 @@ const GateField = ({ label }: { label: string }) => {
     const frame = (now: number) => {
       raf = 0;
       if (!visible || pausedRef.current || still()) return;
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      const ms = last ? now - last : 0;
+      const dt = last ? Math.min(0.25, ms / 1000) : 1 / 60;
       last = now;
+      if (budget.tick(ms)) resize();
       time += dt;
       // the fade-in runs on the wall clock, so a slow device still reaches the full picture in 1.8 s
       if (!introStart) introStart = now;

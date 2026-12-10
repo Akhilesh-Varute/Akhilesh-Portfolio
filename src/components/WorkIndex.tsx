@@ -11,10 +11,14 @@ const WorkIndex = () => {
   const target = useRef({ x: 0, y: 0 });
   const pos = useRef({ x: 0, y: 0 });
 
+  // the follow loop runs only while a row is hovered; when none is, the preview fades out where it is
+  const hovering = active !== null;
   useEffect(() => {
+    if (!hovering) return;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!fine) return;
+    const half = (previewRef.current?.offsetHeight ?? 240) / 2;
     let raf = 0;
     const tick = () => {
       const k = calm ? 1 : 0.16;
@@ -25,8 +29,7 @@ const WorkIndex = () => {
     };
     const onMove = (e: PointerEvent) => {
       // to the right of the pointer, its middle on the pointer's line
-      const box = previewRef.current?.getBoundingClientRect();
-      target.current = { x: e.clientX + 32, y: e.clientY - (box ? box.height / 2 : 120) };
+      target.current = { x: e.clientX + 32, y: e.clientY - half };
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     raf = requestAnimationFrame(tick);
@@ -34,7 +37,7 @@ const WorkIndex = () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', onMove);
     };
-  }, []);
+  }, [hovering]);
 
   return (
     <section className="pf-section" id="work" aria-labelledby="work-h">
@@ -49,7 +52,16 @@ const WorkIndex = () => {
               <a
                 className="work-row"
                 href={`/work/${p.slug}`}
-                onPointerEnter={() => setActive(i)}
+                onPointerEnter={(e) => {
+                  const half = (previewRef.current?.offsetHeight ?? 240) / 2;
+                  target.current = { x: e.clientX + 32, y: e.clientY - half };
+                  // coming from no hover: start the preview at the pointer, not where it last faded out
+                  if (active === null) {
+                    pos.current = { ...target.current };
+                    if (previewRef.current) previewRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
+                  }
+                  setActive(i);
+                }}
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
               >

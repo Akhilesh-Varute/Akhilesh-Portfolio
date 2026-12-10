@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FRAG, LANES, VERT } from '@/components/gateStoryShader';
+import { createPixelBudget } from '@/components/pixelBudget';
 
 /**
  * "How the gate works": the gate as a 3D scene, pinned for four screens while the camera moves through
@@ -124,11 +125,11 @@ const GateStory = () => {
     const cur = { cam: KEYS[0].cam.slice(), tgt: KEYS[0].tgt.slice() };
     const mouse = { x: 0, y: 0 };
 
+    const budget = createPixelBudget();
     const resize = () => {
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      const scale = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.5e6 / Math.max(1, w * h)));
-      canvas.width = Math.round(w * scale);
-      canvas.height = Math.round(h * scale);
+      const size = budget.size(canvas.clientWidth, canvas.clientHeight);
+      canvas.width = size.width;
+      canvas.height = size.height;
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -141,8 +142,10 @@ const GateStory = () => {
     const frame = (now: number) => {
       raf = 0;
       if (!visible) return;
-      const dt = last ? Math.min(0.25, (now - last) / 1000) : 1 / 60;
+      const ms = last ? now - last : 0;
+      const dt = last ? Math.min(0.25, ms / 1000) : 1 / 60;
       last = now;
+      if (budget.tick(ms)) resize();
       if (!pausedRef.current) {
         time += dt;
         for (let i = 0; i < LANES; i++) clocks[i] += dt * lanes[i * 4 + 2];
