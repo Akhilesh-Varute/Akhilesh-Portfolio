@@ -186,7 +186,7 @@ export const projects: Project[] = [
       },
     ],
     media: [
-      { kind: 'video', src: '/videos/ecoscheduler-explainer.mp4', poster: '/videos/ecoscheduler-poster.jpg', alt: 'EcoScheduler explained in 36 seconds: idle dev servers, the schedule form, the hours saved each week, and how a scheduled run stops EC2 across accounts with STS AssumeRole', ratio: '56.25%' },
+      { kind: 'video', src: '/videos/ecoscheduler-explainer.mp4', poster: '/videos/ecoscheduler-poster.jpg', alt: 'EcoScheduler explained in 40 seconds: idle dev servers, the schedule form, the hours saved each week, and how a scheduled run stops EC2 across accounts with STS AssumeRole', ratio: '56.25%' },
     ],
   },
 ];

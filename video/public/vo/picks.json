@@ -1,0 +1,56 @@
+[
+ {
+  "line": 1,
+  "file": "pick-1.wav",
+  "tempo": 0.912,
+  "seconds": 1.55
+ },
+ {
+  "line": 2,
+  "file": "pick-2.wav",
+  "tempo": 0.8,
+  "seconds": 3.21
+ },
+ {
+  "line": 3,
+  "file": "pick-3.wav",
+  "tempo": 0.941,
+  "seconds": 2.49
+ },
+ {
+  "line": 4,
+  "file": "pick-4.wav",
+  "tempo": 0.925,
+  "seconds": 4.37
+ },
+ {
+  "line": 5,
+  "file": "pick-5.wav",
+  "tempo": 0.914,
+  "seconds": 4.04
+ },
+ {
+  "line": 6,
+  "file": "pick-6.wav",
+  "tempo": 0.8,
+  "seconds": 4.58
+ },
+ {
+  "line": 7,
+  "file": "pick-7.wav",
+  "tempo": 0.899,
+  "seconds": 4.36
+ },
+ {
+  "line": 8,
+  "file": "pick-8.wav",
+  "tempo": 1.0,
+  "seconds": 3.76
+ },
+ {
+  "line": 9,
+  "file": "pick-9.wav",
+  "tempo": 1.0,
+  "seconds": 2.31
+ }
+]
