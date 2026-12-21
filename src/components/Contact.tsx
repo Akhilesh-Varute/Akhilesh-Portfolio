@@ -4,7 +4,7 @@ import { EMAIL } from '@/components/Navigation';
 const elsewhere = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/akhileshvarute' },
   { label: 'GitHub', href: 'https://github.com/Akhilesh-Varute' },
-  { label: 'Résumé (PDF)', href: '/Akhilesh_Varute_Resume.pdf' },
+  { label: 'Résumé (PDF)', href: '/Akhilesh_Varute_Resume.pdf?v=20261221' },
 ];
 
 const Contact = () => {

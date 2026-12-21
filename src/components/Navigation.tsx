@@ -21,7 +21,7 @@ const Navigation = () => (
         ))}
       </nav>
       <div className="nav__actions">
-        <a className="nav__link" href="/Akhilesh_Varute_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+        <a className="nav__link" href="/Akhilesh_Varute_Resume.pdf?v=20261221" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
       </div>
       <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
